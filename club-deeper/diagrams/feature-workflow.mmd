@@ -1,0 +1,7 @@
+flowchart TD
+  Start[Business event] --> Contract[Stable event or port contract]
+  Contract --> Owner[Owning platform module]
+  Owner --> Resolve[Resolve tenant override / global default]
+  Resolve --> Execute[Render, evaluate, or deliver]
+  Execute --> Evidence[Log, test, and verify outcome]
+  Evidence --> Extract[Future HTTP/event boundary]

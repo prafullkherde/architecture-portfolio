@@ -1,0 +1,8 @@
+flowchart LR
+  Client[Web / Mobile] --> App[Spring Boot modular monolith]
+  App --> Platform[Platform modules]
+  App --> Domains[Education / Skills / Social / Sport / Residential]
+  Platform --> PG[(PostgreSQL)]
+  Domains --> PG
+  App --> Redis[(Redis)]
+  Platform --> Providers[Email / SMS / WhatsApp]

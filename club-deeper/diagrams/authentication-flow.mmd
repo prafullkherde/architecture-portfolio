@@ -1,0 +1,13 @@
+sequenceDiagram
+  participant C as Client
+  participant A as Auth boundary
+  participant I as Identity provider
+  participant D as Domain API
+  C->>A: Login / refresh request
+  A->>I: Validate credentials or token
+  I-->>A: Identity + roles + tenant
+  A-->>C: JWT / session result
+  C->>D: API request with token
+  D->>A: Authorize tenant and permission
+  A-->>D: Decision
+  D-->>C: Response envelope
